@@ -27,11 +27,18 @@ def calcular_datos_con_iva(productos, con_iva=True):
         total += calcular_iva(total)
         return total
     
+def descuento(precio, desc=0.10):
+    descuentos = [item["precio"] * item["cantidad"]* desc for item in precio]
+    return descuentos
+    
 
 if __name__ == "__main__":
-    datos = simular_datos() 
-    total = calcular_datos(datos)
-    print(f"numero de ventas fueron: {total:,.2f} $")
+   datos = simular_datos() 
+   total = calcular_datos(datos)
+   descuentos = descuento(datos)
+   total_descuento = sum(descuentos)
+   print(f"numero de ventas fueron: {total:,.2f} $")
+   print(f"el descuetno fue de: {total_descuento:,.2f}$")
     
 
     
